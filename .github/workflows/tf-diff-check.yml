@@ -21,7 +21,8 @@ jobs:
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets: inherit
+    secrets: 
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
   tf-checks-basic-example-example:
     if: github.actor != 'dependabot[bot]'
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
@@ -30,7 +31,8 @@ jobs:
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets: inherit
+    secrets: 
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
   tf-checks-expression-example-example:
     if: github.actor != 'dependabot[bot]'
     uses: clouddrove/github-shared-workflows/.github/workflows/tf-diff-checks.yml@v2
@@ -39,4 +41,5 @@ jobs:
       provider: 'aws'
       target_branch: 'master'
       aws_region: 'ca-central-1'
-    secrets: inherit
+    secrets: 
+      BUILD_ROLE: ${{ secrets.BUILD_ROLE }}
