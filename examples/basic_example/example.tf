@@ -2,7 +2,7 @@
 ## Provider block added, Use the Amazon Web Services (AWS) provider to interact with the many resources supported by AWS.
 ##--------------------------------------------------------------------------------------------------------------------------
 provider "aws" {
-  region = "eu-west-1"
+  region = "ca-central-1"
 }
 
 ##---------------------------------------------------------------------------------------------------------------------------
@@ -29,7 +29,7 @@ module "public_subnets" {
   environment = "test"
   label_order = ["name", "environment"]
 
-  availability_zones = ["eu-west-1b", "eu-west-1c"]
+  availability_zones = ["ca-central-1b", "ca-central-1c"]
   vpc_id             = module.vpc.vpc_id
   cidr_block         = module.vpc.vpc_cidr_block
   ipv6_cidr_block    = module.vpc.ipv6_cidr_block
@@ -60,7 +60,7 @@ module "ec2" {
       type         = "ubuntu"
       version      = "24"
       architecture = "x86_64"
-      region       = "eu-west-1"
+      region       = "ca-central-1"
     }
     ebs_optimized               = false
     instance_type               = "t2.nano"
